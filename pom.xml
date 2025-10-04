@@ -1,21 +1,51 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" 
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+                             http://maven.apache.org/maven-v4_0_0.xsd">
   <modelVersion>4.0.0</modelVersion>
+
   <groupId>br.edu.faculdade</groupId>
   <artifactId>projeto-Transdisciplinar-catalogo</artifactId>
   <packaging>war</packaging>
   <version>1.0-SNAPSHOT</version>
   <name>projeto-Transdisciplinar-catalogo Maven Webapp</name>
   <url>http://maven.apache.org</url>
+
   <dependencies>
+    <!-- JUnit para testes -->
     <dependency>
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
       <version>3.8.1</version>
       <scope>test</scope>
     </dependency>
+
+    <!-- Servlets API (necessário para JSP/Servlets) -->
+    <dependency>
+      <groupId>jakarta.servlet</groupId>
+      <artifactId>jakarta.servlet-api</artifactId>
+      <version>6.0.0</version>
+      <scope>provided</scope>
+    </dependency>
   </dependencies>
+
   <build>
     <finalName>projeto-Transdisciplinar-catalogo</finalName>
+
+    <plugins>
+      <!-- Plugin Jetty para rodar JSP em modo dev com hot reload -->
+      <plugin>
+        <groupId>org.eclipse.jetty</groupId>
+        <artifactId>jetty-maven-plugin</artifactId>
+        <version>11.0.15</version>
+        <configuration>
+          <scanIntervalSeconds>3</scanIntervalSeconds> <!-- verifica mudanças a cada 3s -->
+          <webApp>
+            <contextPath>/</contextPath>
+            <resourceBase>${project.basedir}/src/main/webapp</resourceBase>
+          </webApp>
+        </configuration>
+      </plugin>
+    </plugins>
   </build>
 </project>
