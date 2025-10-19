@@ -1,0 +1,16 @@
+services:
+  db-catalogo:
+    image: postgres:16
+    container_name: db-catalogo
+    restart: always
+    environment:
+      POSTGRES_USER: root                # usuário padrão
+      POSTGRES_PASSWORD: vitu1234        # senha do usuário
+      POSTGRES_DB: catalogo_db           # banco criado automaticamente
+    ports:
+      - "5432:5432"                      # porta padrão do PostgreSQL
+    volumes:
+      - catalogo-pg-volume:/var/lib/postgresql/data
+
+volumes:
+  catalogo-pg-volume:
