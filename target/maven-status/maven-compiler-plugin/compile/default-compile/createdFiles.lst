@@ -1,0 +1,4 @@
+br/edu/faculdade/catalogo/appdbcontext/ConnectionFactory.class
+br/edu/faculdade/catalogo/controller/CatalogoServelet.class
+br/edu/faculdade/catalogo/dao/CatalogoDao.class
+br/edu/faculdade/catalogo/model/CatalogoModel.class
